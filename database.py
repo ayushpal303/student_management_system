@@ -1,0 +1,11 @@
+import mysql.connector
+from config import DB_CONFIG
+
+def get_connection():
+    try:
+        conn = mysql.connector.connect(**DB_CONFIG)
+        if conn:
+            return conn
+    except mysql.connector.Error as err:
+        print(f"Error: {err}")
+        return None
